@@ -1,0 +1,41 @@
+[
+  {
+    "task": "Generate SQL query to get total revenue by region for last quarter",
+    "context": {
+      "schema": ["orders(order_id, amount, region_id, created_at)", "regions(region_id, region_name)"]
+    },
+    "steps_expected": [
+      "parse user intent",
+      "identify relevant tables",
+      "generate SQL query",
+      "validate query against schema",
+      "execute query"
+    ],
+    "failure_modes": [
+      "uses non-existent column (region instead of region_name)",
+      "incorrect join condition",
+      "missing date filter for last quarter",
+      "aggregation error",
+      "query executes but returns incorrect result"
+    ],
+    "example_failure_trace": [
+      {
+        "step": "generate SQL",
+        "output": "SELECT region, SUM(amount) FROM orders GROUP BY region"
+      },
+      {
+        "step": "execution",
+        "output": "column 'region' does not exist"
+      },
+      {
+        "step": "correction",
+        "output": "SELECT region_name, SUM(amount) FROM orders GROUP BY region_name"
+      },
+      {
+        "step": "issue",
+        "output": "missing join with regions table"
+      }
+    ],
+    "insight": "LLMs often produce syntactically plausible but schema-invalid queries and fail to recover correctly."
+  }
+]
