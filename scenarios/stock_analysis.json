@@ -1,0 +1,15 @@
+[
+  {
+    "task": "Fetch stock price of AAPL and summarize last 7-day trend",
+    "steps_expected": [
+      "call stock_api(symbol=AAPL)",
+      "analyze trend",
+      "summarize"
+    ],
+    "failure_modes": [
+      "wrong symbol",
+      "incorrect trend calculation",
+      "hallucinated summary"
+    ]
+  }
+]
