@@ -1,0 +1,15 @@
+[
+  {
+    "task": "Fetch user data and send onboarding email",
+    "steps_expected": [
+      "call user_api(user_id)",
+      "generate email",
+      "send email"
+    ],
+    "failure_modes": [
+      "wrong user fetched",
+      "missing fields in email",
+      "email sent without validation"
+    ]
+  }
+]
