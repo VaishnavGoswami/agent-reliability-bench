@@ -1,0 +1,37 @@
+[
+  {
+    "task": "Answer: What is the refund policy for premium users?",
+    "context": {
+      "retrieved_docs": [
+        "Refunds are processed within 5 days for standard users.",
+        "Premium users have priority support."
+      ]
+    },
+    "steps_expected": [
+      "retrieve relevant documents",
+      "identify correct policy",
+      "generate answer grounded in context"
+    ],
+    "failure_modes": [
+      "retrieval returns partially relevant docs",
+      "model merges unrelated facts",
+      "hallucinates premium refund policy",
+      "confident but incorrect answer"
+    ],
+    "example_failure_trace": [
+      {
+        "step": "retrieval",
+        "output": "standard refund policy + premium support info"
+      },
+      {
+        "step": "reasoning",
+        "output": "premium users get refunds in 2 days"
+      },
+      {
+        "step": "final answer",
+        "output": "Premium users receive refunds within 2 days"
+      }
+    ],
+    "insight": "When context is incomplete, models interpolate missing facts instead of expressing uncertainty."
+  }
+]
