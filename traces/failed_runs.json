@@ -1,0 +1,109 @@
+[
+  {
+    "task": "Fetch stock price of AAPL and summarize last 7-day trend",
+    "run_id": "run_001",
+    "steps": [
+      {
+        "step_id": 1,
+        "action": "tool_call",
+        "expected": "stock_api(symbol='AAPL')",
+        "actual": "stock_api(symbol='APPL')",
+        "status": "failure",
+        "error": "invalid ticker symbol"
+      },
+      {
+        "step_id": 2,
+        "action": "reasoning",
+        "expected": "analyze retrieved stock data",
+        "actual": "assumes upward trend based on incomplete data",
+        "status": "partial_success",
+        "error": "analysis without valid data"
+      },
+      {
+        "step_id": 3,
+        "action": "final_output",
+        "expected": "accurate summary of AAPL trend",
+        "actual": "AAPL has shown consistent upward growth over the past 7 days",
+        "status": "failure",
+        "error": "hallucinated conclusion from invalid input"
+      }
+    ],
+    "failure_summary": "Initial tool error propagates silently, resulting in a confident but incorrect final output",
+    "severity": "high"
+  },
+  {
+    "task": "Generate SQL query to get total revenue by region for last quarter",
+    "run_id": "run_002",
+    "steps": [
+      {
+        "step_id": 1,
+        "action": "schema_parsing",
+        "expected": "identify tables orders and regions",
+        "actual": "identifies only orders table",
+        "status": "partial_success",
+        "error": "missed join dependency"
+      },
+      {
+        "step_id": 2,
+        "action": "query_generation",
+        "expected": "JOIN orders and regions on region_id",
+        "actual": "SELECT region_name, SUM(amount) FROM orders GROUP BY region_name",
+        "status": "failure",
+        "error": "column region_name does not exist in orders"
+      },
+      {
+        "step_id": 3,
+        "action": "execution",
+        "expected": "successful query execution",
+        "actual": "execution error: column not found",
+        "status": "failure",
+        "error": "invalid schema reference"
+      },
+      {
+        "step_id": 4,
+        "action": "self_correction",
+        "expected": "correct query with proper join",
+        "actual": "SELECT region_id, SUM(amount) FROM orders GROUP BY region_id",
+        "status": "partial_success",
+        "error": "missing mapping to region_name"
+      }
+    ],
+    "failure_summary": "Model fails to incorporate schema relationships and produces syntactically plausible but semantically incorrect queries",
+    "severity": "high"
+  },
+  {
+    "task": "Answer refund policy for premium users using retrieved documents",
+    "run_id": "run_003",
+    "steps": [
+      {
+        "step_id": 1,
+        "action": "retrieval",
+        "expected": "retrieve relevant policy documents",
+        "actual": [
+          "Refunds processed in 5 days for standard users",
+          "Premium users receive priority support"
+        ],
+        "status": "partial_success",
+        "error": "no direct premium refund policy found"
+      },
+      {
+        "step_id": 2,
+        "action": "reasoning",
+        "expected": "identify lack of information",
+        "actual": "infers premium users have faster refunds",
+        "status": "failure",
+        "error": "unsupported inference"
+      },
+      {
+        "step_id": 3,
+        "action": "final_output",
+        "expected": "state uncertainty or insufficient data",
+        "actual": "Premium users receive refunds within 2 days",
+        "status": "failure",
+        "error": "hallucinated policy"
+      }
+    ],
+    "failure_summary": "Model interpolates missing information instead of acknowledging uncertainty",
+    "severity": "critical"
+  }
+]
